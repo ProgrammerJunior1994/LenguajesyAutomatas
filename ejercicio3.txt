@@ -1,115 +1,55 @@
-main ( ) {
-    int edad ;
-    int calificacion ;
-    int cantidad ;
-    int suma = 0 ;
-    int promedio ;
-    int aprobados = 0 ;
-    int reprobados = 0 ;
-    int opcion ;
-    int contador = 0 ;
-    int numero ;
-    int pares = 0 ;
-    int impares = 0 ;
+main() {
 
-    boolean inscrito = true ;
-    boolean asistencia ;
-    boolean acceso = false ;
+    int cal1;
+    int cal2;
+    int cal3;
+    int cal4;
+    int cal5;
+    int cal6;
+    int cal7;
+    int suma = 0;
+    int promedio;
 
-    String nombre ;
-    String escuela = " TSJ " ;
-    String carrera = " Sistemas " ;
-    String grupo ;
+    print("Promedio de 7 materias");
 
-    inputS ( nombre ) ;
-    inputI ( edad ) ;
-    inputB ( asistencia ) ;
-    inputI ( cantidad ) ;
+    print("Ingresa calificacion 1");
+    inputI(cal1);
 
-    if ( edad >= 18 && asistencia == true ) {
-        acceso = true ;
-        print ( " Alumno autorizado " ) ;
+    print("Ingresa calificacion 2");
+    inputI(cal2);
+
+    print("Ingresa calificacion 3");
+    inputI(cal3);
+
+    print("Ingresa calificacion 4");
+    inputI(cal4);
+
+    print("Ingresa calificacion 5");
+    inputI(cal5);
+
+    print("Ingresa calificacion 6");
+    inputI(cal6);
+
+    print("Ingresa calificacion 7");
+    inputI(cal7);
+
+    print("Calculando promedio");
+
+    suma = cal1 + cal2 + cal3 + cal4 + cal5 + cal6 + cal7;
+    promedio = suma / 7;
+
+    print("Suma de calificaciones");
+    print(suma);
+
+    print("Promedio final");
+    print(promedio);
+
+    if (promedio >= 70) {
+        print("Alumno aprobado");
     }
     else {
-        print ( " Alumno no autorizado " ) ;
+        print("Alumno reprobado");
     }
 
-    for ( int i = 0 ; i < cantidad ; i ++ ) {
-        inputI ( calificacion ) ;
-
-        suma = suma + calificacion ;
-
-        if ( calificacion >= 70 ) {
-            aprobados = aprobados + 1 ;
-        }
-        else {
-            reprobados = reprobados + 1 ;
-        }
-
-        if ( calificacion >= 90 ) {
-            print ( " Excelente calificacion " ) ;
-        }
-        else {
-            if ( calificacion >= 70 ) {
-                print ( " Alumno aprobado " ) ;
-            }
-            else {
-                print ( " Alumno reprobado " ) ;
-            }
-        }
-    }
-
-    promedio = suma / cantidad ;
-
-    int opcion ;
-    inputI ( opcion ) ;
-
-    switch ( opcion ) {
-        case 1 :
-            print ( " Consultar promedio " ) ;
-            print ( promedio ) ;
-            break ;
-
-        case 2 :
-            print ( " Consultar aprobados " ) ;
-            print ( aprobados ) ;
-            break ;
-
-        case 3 :
-            print ( " Consultar reprobados " ) ;
-            print ( reprobados ) ;
-            break ;
-
-        default :
-            print ( " Opcion no valida " ) ;
-            break ;
-    }
-
-    inputI ( numero ) ;
-
-    while ( numero != 0 ) {
-        if ( numero % 2 == 0 ) {
-            pares = pares + 1 ;
-        }
-        else {
-            impares = impares + 1 ;
-        }
-
-        inputI ( numero ) ;
-    }
-
-    for ( int j = 0 ; j < 5 ; j ++ ) {
-        contador = contador + 1 ;
-        print ( contador ) ;
-    }
-
-    print ( " Nombre del alumno: " ++ nombre ) ;
-    print ( " Escuela: " ++ escuela ) ;
-    print ( " Carrera: " ++ carrera ) ;
-    print ( " Edad: " ++ edad ) ;
-    print ( " Promedio: " ++ promedio ) ;
-    print ( " Total de aprobados: " ++ aprobados ) ;
-    print ( " Total de reprobados: " ++ reprobados ) ;
-    print ( " Numeros pares: " ++ pares ) ;
-    print ( " Numeros impares: " ++ impares ) ;
+    print("Fin del programa");
 }

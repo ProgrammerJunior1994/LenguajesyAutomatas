@@ -1,47 +1,29 @@
 .MODEL SMALL
 .STACK 100h
 .DATA
-    edad dw 0
-    calificacion dw 0
-    cantidad dw 0
+    cal1 dw 0
+    cal2 dw 0
+    cal3 dw 0
+    cal4 dw 0
+    cal5 dw 0
+    cal6 dw 0
+    cal7 dw 0
     suma dw 0
     promedio dw 0
-    aprobados dw 0
-    reprobados dw 0
-    opcion dw 0
-    contador dw 0
-    numero dw 0
-    pares dw 0
-    impares dw 0
-    inscrito dw 0
-    asistencia dw 0
-    acceso dw 0
-    nombre db 255,0,256 dup('$')
-    escuela db 255,0,256 dup('$')
-    escuela_texto db ' TSJ ','$'
-    carrera db 255,0,256 dup('$')
-    carrera_texto db ' Sistemas ','$'
-    grupo db 255,0,256 dup('$')
-    salida8 db ' Alumno autorizado ','$'
-    salida9 db ' Alumno no autorizado ','$'
-    i dw 0
-    salida23 db ' Excelente calificacion ','$'
-    salida28 db ' Alumno aprobado ','$'
-    salida29 db ' Alumno reprobado ','$'
-    salida32 db ' Consultar promedio ','$'
-    salida34 db ' Consultar aprobados ','$'
-    salida36 db ' Consultar reprobados ','$'
-    salida37 db ' Opcion no valida ','$'
-    j dw 0
-    salida51 db ' Nombre del alumno: ','$'
-    salida52 db ' Escuela: ','$'
-    salida53 db ' Carrera: ','$'
-    salida54 db ' Edad: ','$'
-    salida55 db ' Promedio: ','$'
-    salida56 db ' Total de aprobados: ','$'
-    salida57 db ' Total de reprobados: ','$'
-    salida58 db ' Numeros pares: ','$'
-    salida59 db ' Numeros impares: ','$'
+    salida0 db 'Promedio de 7 materias','$'
+    salida1 db 'Ingresa calificacion 1','$'
+    salida2 db 'Ingresa calificacion 2','$'
+    salida3 db 'Ingresa calificacion 3','$'
+    salida4 db 'Ingresa calificacion 4','$'
+    salida5 db 'Ingresa calificacion 5','$'
+    salida6 db 'Ingresa calificacion 6','$'
+    salida7 db 'Ingresa calificacion 7','$'
+    salida8 db 'Calculando promedio','$'
+    salida9 db 'Suma de calificaciones','$'
+    salida10 db 'Promedio final','$'
+    salida15 db 'Alumno aprobado','$'
+    salida16 db 'Alumno reprobado','$'
+    salida17 db 'Fin del programa','$'
     numero dw 0
     digitos db 6 dup('$')
 .CODE
@@ -51,370 +33,123 @@ main PROC
     mov es, ax
     mov ax, 0
     mov suma, ax
-    mov ax, 0
-    mov aprobados, ax
-    mov ax, 0
-    mov reprobados, ax
-    mov ax, 0
-    mov contador, ax
-    mov ax, 0
-    mov pares, ax
-    mov ax, 0
-    mov impares, ax
-    mov ax, 1
-    mov inscrito, ax
-    mov ax, 0
-    mov acceso, ax
-    lea dx, escuela_texto
-    lea di, escuela+2
-    mov si, dx
-    call copiar_cadena
-    lea dx, carrera_texto
-    lea di, carrera+2
-    mov si, dx
-    call copiar_cadena
-    lea dx, nombre
-    mov ah, 0Ah
+    lea dx, salida0
+    mov ah, 09h
     int 21h
-    call terminar_cadena
+    lea dx, salida1
+    mov ah, 09h
+    int 21h
     call leer_entero
-    mov edad, ax
+    mov cal1, ax
+    lea dx, salida2
+    mov ah, 09h
+    int 21h
     call leer_entero
-    mov asistencia, ax
+    mov cal2, ax
+    lea dx, salida3
+    mov ah, 09h
+    int 21h
     call leer_entero
-    mov cantidad, ax
-    mov ax, edad
-    push ax
-    mov ax, 18
-    mov bx, ax
-    pop ax
-    cmp ax, bx
-    jge verdadero0
-    mov ax, 0
-    jmp comparacion_fin1
-verdadero0:
-    mov ax, 1
-comparacion_fin1:
-    push ax
-    mov ax, asistencia
-    push ax
-    mov ax, 1
-    mov bx, ax
-    pop ax
-    cmp ax, bx
-    je verdadero2
-    mov ax, 0
-    jmp comparacion_fin3
-verdadero2:
-    mov ax, 1
-comparacion_fin3:
-    mov bx, ax
-    pop ax
-    and ax, bx
-    cmp ax, 0
-    jne bool_v4
-    mov ax, 0
-    jmp bool_f5
-bool_v4:
-    mov ax, 1
-bool_f5:
-    cmp ax, 0
-    je sino6
-    mov ax, 1
-    mov acceso, ax
+    mov cal3, ax
+    lea dx, salida4
+    mov ah, 09h
+    int 21h
+    call leer_entero
+    mov cal4, ax
+    lea dx, salida5
+    mov ah, 09h
+    int 21h
+    call leer_entero
+    mov cal5, ax
+    lea dx, salida6
+    mov ah, 09h
+    int 21h
+    call leer_entero
+    mov cal6, ax
+    lea dx, salida7
+    mov ah, 09h
+    int 21h
+    call leer_entero
+    mov cal7, ax
     lea dx, salida8
     mov ah, 09h
     int 21h
-    jmp fin_si7
-sino6:
-    lea dx, salida9
-    mov ah, 09h
-    int 21h
-fin_si7:
-    mov ax, 0
-    mov i, ax
-para10:
-    mov ax, i
+    mov ax, cal1
     push ax
-    mov ax, cantidad
+    mov ax, cal2
     mov bx, ax
     pop ax
-    cmp ax, bx
-    jl verdadero12
-    mov ax, 0
-    jmp comparacion_fin13
-verdadero12:
-    mov ax, 1
-comparacion_fin13:
-    cmp ax, 0
-    je fin_para11
-    call leer_entero
-    mov calificacion, ax
-    mov ax, suma
+    add ax, bx
     push ax
-    mov ax, calificacion
+    mov ax, cal3
+    mov bx, ax
+    pop ax
+    add ax, bx
+    push ax
+    mov ax, cal4
+    mov bx, ax
+    pop ax
+    add ax, bx
+    push ax
+    mov ax, cal5
+    mov bx, ax
+    pop ax
+    add ax, bx
+    push ax
+    mov ax, cal6
+    mov bx, ax
+    pop ax
+    add ax, bx
+    push ax
+    mov ax, cal7
     mov bx, ax
     pop ax
     add ax, bx
     mov suma, ax
-    mov ax, calificacion
-    push ax
-    mov ax, 70
-    mov bx, ax
-    pop ax
-    cmp ax, bx
-    jge verdadero15
-    mov ax, 0
-    jmp comparacion_fin16
-verdadero15:
-    mov ax, 1
-comparacion_fin16:
-    cmp ax, 0
-    je sino17
-    mov ax, aprobados
-    push ax
-    mov ax, 1
-    mov bx, ax
-    pop ax
-    add ax, bx
-    mov aprobados, ax
-    jmp fin_si18
-sino17:
-    mov ax, reprobados
-    push ax
-    mov ax, 1
-    mov bx, ax
-    pop ax
-    add ax, bx
-    mov reprobados, ax
-fin_si18:
-    mov ax, calificacion
-    push ax
-    mov ax, 90
-    mov bx, ax
-    pop ax
-    cmp ax, bx
-    jge verdadero19
-    mov ax, 0
-    jmp comparacion_fin20
-verdadero19:
-    mov ax, 1
-comparacion_fin20:
-    cmp ax, 0
-    je sino21
-    lea dx, salida23
-    mov ah, 09h
-    int 21h
-    jmp fin_si22
-sino21:
-    mov ax, calificacion
-    push ax
-    mov ax, 70
-    mov bx, ax
-    pop ax
-    cmp ax, bx
-    jge verdadero24
-    mov ax, 0
-    jmp comparacion_fin25
-verdadero24:
-    mov ax, 1
-comparacion_fin25:
-    cmp ax, 0
-    je sino26
-    lea dx, salida28
-    mov ah, 09h
-    int 21h
-    jmp fin_si27
-sino26:
-    lea dx, salida29
-    mov ah, 09h
-    int 21h
-fin_si27:
-fin_si22:
-incremento14:
-    inc i
-    jmp para10
-fin_para11:
     mov ax, suma
     push ax
-    mov ax, cantidad
+    mov ax, 7
     mov bx, ax
     pop ax
     cwd
     idiv bx
     mov promedio, ax
-    call leer_entero
-    mov opcion, ax
-    mov ax, opcion
-    cmp ax, 1
-    jne case_siguiente31
-    lea dx, salida32
+    lea dx, salida9
+    mov ah, 09h
+    int 21h
+    mov ax, suma
+    call imprimir_entero
+    lea dx, salida10
     mov ah, 09h
     int 21h
     mov ax, promedio
     call imprimir_entero
-    jmp fin_switch30
-    jmp fin_switch30
-case_siguiente31:
-    cmp ax, 2
-    jne case_siguiente33
-    lea dx, salida34
-    mov ah, 09h
-    int 21h
-    mov ax, aprobados
-    call imprimir_entero
-    jmp fin_switch30
-    jmp fin_switch30
-case_siguiente33:
-    cmp ax, 3
-    jne case_siguiente35
-    lea dx, salida36
-    mov ah, 09h
-    int 21h
-    mov ax, reprobados
-    call imprimir_entero
-    jmp fin_switch30
-    jmp fin_switch30
-case_siguiente35:
-    lea dx, salida37
-    mov ah, 09h
-    int 21h
-    jmp fin_switch30
-fin_switch30:
-    call leer_entero
-    mov numero, ax
-mientras38:
-    mov ax, numero
-    push ax
-    mov ax, 0
-    mov bx, ax
-    pop ax
-    cmp ax, bx
-    jne verdadero40
-    mov ax, 0
-    jmp comparacion_fin41
-verdadero40:
-    mov ax, 1
-comparacion_fin41:
-    cmp ax, 0
-    je fin_mientras39
-    mov ax, numero
-    push ax
-    mov ax, 2
-    mov bx, ax
-    pop ax
-    cwd
-    idiv bx
-    mov ax, dx
-    push ax
-    mov ax, 0
-    mov bx, ax
-    pop ax
-    cmp ax, bx
-    je verdadero42
-    mov ax, 0
-    jmp comparacion_fin43
-verdadero42:
-    mov ax, 1
-comparacion_fin43:
-    cmp ax, 0
-    je sino44
-    mov ax, pares
-    push ax
-    mov ax, 1
-    mov bx, ax
-    pop ax
-    add ax, bx
-    mov pares, ax
-    jmp fin_si45
-sino44:
-    mov ax, impares
-    push ax
-    mov ax, 1
-    mov bx, ax
-    pop ax
-    add ax, bx
-    mov impares, ax
-fin_si45:
-    call leer_entero
-    mov numero, ax
-    jmp mientras38
-fin_mientras39:
-    mov ax, 0
-    mov j, ax
-para46:
-    mov ax, j
-    push ax
-    mov ax, 5
-    mov bx, ax
-    pop ax
-    cmp ax, bx
-    jl verdadero48
-    mov ax, 0
-    jmp comparacion_fin49
-verdadero48:
-    mov ax, 1
-comparacion_fin49:
-    cmp ax, 0
-    je fin_para47
-    mov ax, contador
-    push ax
-    mov ax, 1
-    mov bx, ax
-    pop ax
-    add ax, bx
-    mov contador, ax
-    mov ax, contador
-    call imprimir_entero
-incremento50:
-    inc j
-    jmp para46
-fin_para47:
-    lea dx, salida51
-    mov ah, 09h
-    int 21h
-    lea dx, nombre+2
-    call imprimir_cadena
-    lea dx, salida52
-    mov ah, 09h
-    int 21h
-    lea dx, escuela+2
-    call imprimir_cadena
-    lea dx, salida53
-    mov ah, 09h
-    int 21h
-    lea dx, carrera+2
-    call imprimir_cadena
-    lea dx, salida54
-    mov ah, 09h
-    int 21h
-    mov ax, edad
-    call imprimir_entero
-    lea dx, salida55
-    mov ah, 09h
-    int 21h
     mov ax, promedio
-    call imprimir_entero
-    lea dx, salida56
+    push ax
+    mov ax, 70
+    mov bx, ax
+    pop ax
+    cmp ax, bx
+    jge verdadero11
+    mov ax, 0
+    jmp comparacion_fin12
+verdadero11:
+    mov ax, 1
+comparacion_fin12:
+    cmp ax, 0
+    je sino13
+    lea dx, salida15
     mov ah, 09h
     int 21h
-    mov ax, aprobados
-    call imprimir_entero
-    lea dx, salida57
+    jmp fin_si14
+sino13:
+    lea dx, salida16
     mov ah, 09h
     int 21h
-    mov ax, reprobados
-    call imprimir_entero
-    lea dx, salida58
+fin_si14:
+    lea dx, salida17
     mov ah, 09h
     int 21h
-    mov ax, pares
-    call imprimir_entero
-    lea dx, salida59
-    mov ah, 09h
-    int 21h
-    mov ax, impares
-    call imprimir_entero
 fin_programa:
     mov ax, 4C00h
     int 21h
